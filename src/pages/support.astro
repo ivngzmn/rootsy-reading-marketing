@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+  {
+    q: 'What ages is Rootsy Reading designed for?',
+    a: 'Rootsy Reading is built for early readers, roughly ages 4–7, who are learning letter sounds through early decodable words.',
+  },
+  {
+    q: 'Does my child need internet access to use the app?',
+    a: 'No. Rootsy Reading works offline whenever possible, so lessons are available even without a connection.',
+  },
+  {
+    q: 'Is there a free trial?',
+    a: 'Yes. Every child can try 6 free lessons before deciding whether to subscribe.',
+  },
+  {
+    q: 'How do I cancel my subscription?',
+    a: 'Subscriptions are billed through the App Store or Google Play, so cancellations are managed in your device account settings, not in the app.',
+  },
+];
+
+const supportEmail = 'support@rootsyreading.com';
+---
+
+<Layout
+  title="Support — Rootsy Reading"
+  description="Answers to common questions about Rootsy Reading, and a way to reach us directly."
+>
+  <div class="support-hero">
+    <h1>We're here to help.</h1>
+    <p>Answers to common questions, and a way to reach us directly.</p>
+  </div>
+
+  <div class="faq">
+    {
+      faqs.map(({ q, a }) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))
+    }
+    {/* Kept out of the array because the answer carries a link. */}
+    <details>
+      <summary>Is my child's data safe?</summary>
+      <p>
+        We collect only what is needed for lessons to work, and we never show behavioral ads or
+        open chat features. See our <a href="/privacy">Privacy Policy</a> for details.
+      </p>
+    </details>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-inner">
+      <h2>Still need help?</h2>
+      <p>Email us and we'll get back to you as soon as we can.</p>
+      <a href={`mailto:${supportEmail}`} class="btn btn-primary">{supportEmail}</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .support-hero {
+    padding: 40px 24px 20px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .support-hero h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+  }
+
+  .support-hero p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .faq {
+    max-width: 680px;
+    margin: 32px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq details {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 22px;
+  }
+
+  .faq summary {
+    font-weight: 600;
+    font-size: 15.5px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::before {
+    content: '+ ';
+    color: var(--indigo);
+    font-weight: 700;
+  }
+
+  .faq details[open] summary::before {
+    content: '– ';
+  }
+
+  .faq p {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  .contact-card {
+    max-width: 680px;
+    margin: 48px auto 80px;
+    padding: 0 24px;
+  }
+
+  .contact-inner {
+    background: var(--indigo-soft);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .contact-inner h2 {
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+
+  .contact-inner p {
+    color: var(--ink);
+    font-size: 15px;
+    margin: 0 0 22px;
+  }
+</style>

@@ -1,0 +1,179 @@
+/* Shared shell: reset, type, nav, buttons, footer.
+   Colours are Rosé Pine Dawn, matching the app's light theme. */
+
+:root {
+  --canvas: #faf4ed;
+  --card: #fffaf3;
+  --border: #dfdad9;
+  --ink: #575279;
+  --ink-soft: #797593;
+  --ink-light: #9893a5;
+  --indigo: #907aa9;
+  --indigo-soft: #e9ddea;
+  --teal-deep: #286983;
+  --teal-soft: #dcedef;
+  --teal-line: #9ccfd8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-lexend), system-ui, -apple-system, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--indigo);
+  text-decoration: underline;
+}
+
+/* Keyboard users need to see where they are. */
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+header.site {
+  padding: 28px 24px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.logo-word {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #fff;
+  border-color: #3f3b57;
+}
+
+.btn-primary:hover {
+  background: #4a4667;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  border-color: var(--teal-line);
+}
+
+.btn-secondary:hover {
+  background: #cfe5e8;
+  color: var(--teal-deep);
+}
+
+.btn-nav {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+main {
+  display: block;
+}
+
+footer.site {
+  padding: 56px 24px 40px;
+  text-align: center;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+}
+
+.footer-copy {
+  color: var(--ink-light);
+  font-size: 13px;
+}

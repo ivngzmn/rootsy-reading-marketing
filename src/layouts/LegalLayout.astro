@@ -1,0 +1,72 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  updated: string;
+  /** Reviewer-facing banner. Omit once the page has been through legal review. */
+  draftNote?: string;
+}
+
+const { title, description, heading, updated, draftNote } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="legal">
+    <h1>{heading}</h1>
+    <div class="updated">Last updated: {updated}</div>
+    {draftNote && <div class="note">{draftNote}</div>}
+    <slot />
+  </div>
+</Layout>
+
+<style>
+  .legal {
+    padding: 40px 24px 80px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .legal h1 {
+    font-size: 32px;
+    margin: 0 0 6px;
+  }
+
+  .updated {
+    color: var(--ink-light);
+    font-size: 13px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    margin-bottom: 36px;
+  }
+
+  .note {
+    background: #f6e0b9;
+    border: 1.5px solid #ea9d34;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 14px;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+
+  /* The body of each policy arrives through <slot />, so these rules have to
+     reach past Astro's scoping to the slotted markup. */
+  .legal :global(h2) {
+    font-size: 19px;
+    margin: 36px 0 12px;
+  }
+
+  .legal :global(p),
+  .legal :global(li) {
+    color: #655f80;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  .legal :global(ul) {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+</style>

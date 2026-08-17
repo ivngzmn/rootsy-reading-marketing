@@ -1,0 +1,306 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const storeLinks = [
+  { href: '#', label: 'Download on the App Store', variant: 'btn-primary' },
+  { href: '#', label: 'Get it on Google Play', variant: 'btn-secondary' },
+];
+
+const features = [
+  {
+    placeholder: 'lesson screen — letter sounds',
+    title: 'Guided letter sounds',
+    body: 'Tap any letter to hear its sound, modeled clearly and repeated until it clicks.',
+  },
+  {
+    placeholder: 'lesson screen — reading practice',
+    title: 'Read-aloud feedback',
+    body: 'Kids read short words and sentences aloud and get warm, encouraging feedback in return.',
+  },
+  {
+    placeholder: 'dashboard screen — weekly progress',
+    title: 'Progress parents can see',
+    body: "A simple weekly view of what your child practiced and how they're coming along.",
+  },
+];
+---
+
+<Layout
+  title="Rootsy Reading — A calm way for kids to learn to read"
+  description="A calm companion who guides kids from letter sounds to their first sentences — one short lesson at a time."
+>
+  <section class="hero" id="get-app">
+    <h1>Meet Rootsy, your child's reading buddy</h1>
+    <p class="lead">
+      A calm companion who guides kids from letter sounds to their first sentences — one short
+      lesson at a time.
+    </p>
+    <div class="hero-ctas">
+      {storeLinks.map(({ href, label, variant }) => <a href={href} class={`btn ${variant}`}>{label}</a>)}
+    </div>
+    <div class="hero-note">Coming soon — links go live at launch.</div>
+  </section>
+
+  <div class="phone-wrap">
+    <div class="phone-mock">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="placeholder-fill"></div>
+        <div class="placeholder-label">app screenshot — home</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>Simple by design</h2>
+    <p>Lessons built to fit into small pockets of time.</p>
+  </div>
+
+  {
+    features.map(({ placeholder, title, body }) => (
+      <div class="feature">
+        <div class="feature-img">
+          <div class="placeholder-fill wide"></div>
+          <div class="placeholder-center">
+            <div class="placeholder-label">{placeholder}</div>
+          </div>
+        </div>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </div>
+    ))
+  }
+
+  <div class="mascot-section">
+    <div class="mascot-img">
+      <div class="placeholder-fill"></div>
+      <div class="placeholder-center">
+        <div class="placeholder-label">Rootsy character art</div>
+      </div>
+    </div>
+    <h3>Say hello to Rootsy</h3>
+    <p>
+      A Boston terrier who greets every lesson, models each sound, and cheers on every attempt —
+      the friendly face behind the app.
+    </p>
+  </div>
+
+  <div class="cta-band">
+    <h2>Give reading a calm start.</h2>
+    <p>Six free lessons to try with your child — no pressure, no rush.</p>
+    <div class="hero-ctas">
+      {storeLinks.map(({ href, label, variant }) => <a href={href} class={`btn ${variant}`}>{label}</a>)}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    padding: 56px 24px 8px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.12;
+    margin: 0 0 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin: 0 auto 30px;
+    max-width: 480px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-note {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  .phone-wrap {
+    max-width: 900px;
+    margin: 56px auto 0;
+    padding: 0 24px;
+  }
+
+  .phone-mock {
+    background: var(--ink);
+    border-radius: 44px;
+    padding: 14px;
+    width: 300px;
+    margin: 0 auto;
+    box-shadow: 0 40px 80px -30px rgba(87, 82, 121, 0.35);
+  }
+
+  .phone-notch {
+    width: 90px;
+    height: 20px;
+    background: var(--ink);
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto;
+  }
+
+  .phone-screen {
+    background: var(--canvas);
+    border-radius: 32px;
+    overflow: hidden;
+    aspect-ratio: 9 / 18.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .placeholder-fill {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--indigo-soft) 0px,
+      var(--indigo-soft) 10px,
+      #f2e9e1 10px,
+      #f2e9e1 20px
+    );
+  }
+
+  .placeholder-fill.wide {
+    border-radius: 20px;
+  }
+
+  .placeholder-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder-label {
+    position: relative;
+    z-index: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 480px;
+    margin: 96px auto 8px;
+    padding: 0 24px;
+  }
+
+  .section-head h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .section-head p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .feature {
+    max-width: 640px;
+    margin: 64px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .feature-img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .feature h3 {
+    font-size: 22px;
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+
+  .feature p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .mascot-section {
+    max-width: 520px;
+    margin: 110px auto 0;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .mascot-img {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mascot-section h3 {
+    font-size: 24px;
+    margin: 0 0 10px;
+    font-weight: 700;
+  }
+
+  .mascot-section p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .cta-band {
+    max-width: 560px;
+    margin: 120px auto 40px;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .cta-band h2 {
+    font-size: 28px;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  .cta-band p {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    margin: 0 0 26px;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 {
+      font-size: 36px;
+    }
+  }
+</style>
